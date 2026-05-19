@@ -1,0 +1,420 @@
+:root{
+    --primary:#ff4b5c;
+    --bg:#ffeef0;
+    --envelope:#ff6b7b;
+    --inside:#ff8b97;
+}
+
+body{
+    margin:0;
+    padding:40px 0 120px;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:var(--bg);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x:hidden;
+    overflow-y:auto;
+    position:relative;
+}
+
+/* CONTENEDOR */
+
+.container{
+    position:relative;
+    cursor:pointer;
+}
+
+/* SOBRE */
+
+.envelope{
+    position:relative;
+    width:320px;
+    height:220px;
+    background:var(--envelope);
+    border-radius:0 0 10px 10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* TAPA */
+
+.envelope::before{
+    content:'';
+    position:absolute;
+    top:0;
+
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:120px solid var(--envelope);
+
+    transform-origin:top;
+    transition:0.5s;
+    z-index:3;
+}
+
+/* INTERIOR */
+
+.envelope::after{
+    content:'';
+    position:absolute;
+    bottom:0;
+
+    border-left:160px solid var(--inside);
+    border-right:160px solid var(--inside);
+    border-top:110px solid transparent;
+    border-bottom:110px solid var(--inside);
+
+    z-index:2;
+}
+
+/* CARTA */
+
+.letter{
+    position:absolute;
+    top:10px;
+    left:15px;
+
+    width:290px;
+    height:200px;
+
+    background:white;
+    border-radius:15px;
+
+    padding:15px;
+    box-sizing:border-box;
+
+    text-align:center;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    overflow:hidden;
+
+    transition:0.7s;
+    z-index:1;
+}
+
+/* ABRIR */
+
+.container.open .envelope::before{
+    transform:rotateX(180deg);
+}
+
+.container.open .letter{
+    transform:translateY(-220px);
+
+    width:min(92vw,360px);
+    min-height:540px;
+    height:auto;
+
+    left:50%;
+    translate:-50% 0;
+
+    z-index:5;
+}
+
+/* SELLO */
+
+.heart-seal{
+    position:absolute;
+    top:100px;
+    left:145px;
+
+    width:30px;
+    height:30px;
+
+    background:var(--primary);
+
+    transform:rotate(-45deg);
+
+    z-index:4;
+    transition:0.5s;
+}
+
+.heart-seal::before,
+.heart-seal::after{
+    content:'';
+    position:absolute;
+
+    width:30px;
+    height:30px;
+
+    background:var(--primary);
+    border-radius:50%;
+}
+
+.heart-seal::before{
+    top:-15px;
+    left:0;
+}
+
+.heart-seal::after{
+    left:15px;
+    top:0;
+}
+
+.container.open .heart-seal{
+    opacity:0;
+    transform:translateY(-100px) rotate(-45deg);
+}
+
+/* GALERIA */
+
+.photo-gallery{
+    width:100%;
+    aspect-ratio:4/5;
+
+    background:#fff0f2;
+
+    border-radius:15px;
+    overflow:hidden;
+
+    position:relative;
+
+    margin-bottom:15px;
+}
+
+.photo-gallery img{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center;
+
+    opacity:0;
+
+    transition:1s;
+}
+
+.photo-gallery img.active{
+    opacity:1;
+}
+
+/* TEXTOS */
+
+.letter h1{
+    color:var(--primary);
+    margin:5px 0;
+    font-size:22px;
+}
+
+.letter p{
+    color:#555;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.counter-title{
+    font-size:12px;
+    color:#777;
+    margin-top:10px;
+}
+
+.counter{
+    margin-top:8px;
+
+    background:#fff0f2;
+
+    color:var(--primary);
+
+    border:1px dashed var(--primary);
+    border-radius:20px;
+
+    padding:10px 16px;
+
+    font-weight:bold;
+}
+
+/* CORAZONES */
+
+.floating-heart{
+    position:absolute;
+    background:var(--primary);
+
+    opacity:0.6;
+
+    transform:rotate(-45deg);
+
+    animation:floatUp 5s linear infinite;
+
+    pointer-events:none;
+}
+
+.floating-heart::before,
+.floating-heart::after{
+    content:'';
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:var(--primary);
+    border-radius:50%;
+}
+
+.floating-heart::before{
+    top:-50%;
+}
+
+.floating-heart::after{
+    left:50%;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(100vh) rotate(-45deg) scale(0.5);
+        opacity:0;
+    }
+
+    50%{
+        opacity:0.7;
+    }
+
+    100%{
+        transform:translateY(-20vh) rotate(-45deg) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* NAVEGACION */
+
+.navegacion{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    display:flex;
+    gap:12px;
+
+    z-index:999;
+}
+
+.navegacion a{
+    width:40px;
+    height:40px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    text-decoration:none;
+
+    background:var(--primary);
+    color:white;
+
+    font-weight:bold;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+    transition:0.3s;
+}
+
+.navegacion a:hover{
+    transform:scale(1.1);
+    background:#ff6b7b;
+}
+
+/* PAGINAS EXTRA */
+
+.pagina-romantica{
+    width:min(92vw,400px);
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card-romantica{
+    background:#fff0f2;
+
+    border:1px dashed var(--primary);
+
+    border-radius:15px;
+
+    padding:12px;
+
+    margin:14px 0;
+}
+
+.foto-romantica{
+    width:100%;
+    max-height:280px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin-top:15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    body{
+        padding-top:20px;
+    }
+
+    .container.open .letter{
+        min-height:500px;
+    }
+
+    .letter h1{
+        font-size:20px;
+    }
+
+    .letter p{
+        font-size:13px;
+    }
+
+    .counter{
+        font-size:13px;
+    }
+}
+
+.pagina{
+    display:none;
+    width:100%;
+    min-height:100vh;
+    justify-content:center;
+    align-items:center;
+}
+
+.pagina.activa{
+    display:flex;
+}
+
+.navegacion button{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:none;
+    background:#ff4b5c;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.container{
+    touch-action: manipulation;
+}
+
+body{
+    -webkit-tap-highlight-color: transparent;
+}

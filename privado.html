@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solo para nosotros ❤️</title>
+
+    <link rel="stylesheet" href="estilo.css">
+
+    <style>
+
+        .login{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.15);
+            width:min(90vw,350px);
+        }
+
+        .login h1{
+            color:#ff4b5c;
+        }
+
+        .login input{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border-radius:10px;
+            border:1px solid #ddd;
+            box-sizing:border-box;
+        }
+
+        .login button{
+            margin-top:15px;
+            border:none;
+            background:#ff4b5c;
+            color:white;
+            padding:12px 20px;
+            border-radius:12px;
+            cursor:pointer;
+        }
+
+        .contenido-privado{
+            display:none;
+            width:min(95vw,900px);
+            margin:auto;
+            text-align:center;
+        }
+
+        .galeria-hot{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:15px;
+            margin-top:20px;
+        }
+
+        .galeria-hot img{
+            width:100%;
+            height:320px;
+            object-fit:cover;
+            border-radius:18px;
+            box-shadow:0 10px 20px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="login" id="login">
+        <h1>🔒 Privado ❤️</h1>
+
+        <p>Solo tú sabes la contraseña 😳</p>
+
+        <input type="password" id="password" placeholder="Contraseña">
+
+        <button onclick="entrar()">Entrar</button>
+
+        <p id="error" style="color:red;"></p>
+
+        <button onclick="mostrarPista()">💡 Pista</button>
+
+        <p id="pista" style="color:#ff4b5c; margin-top:10px;"></p>
+    </div>
+
+    <div class="contenido-privado" id="contenido">
+
+        <h1>Solo para nosotros ❤️</h1>
+        <h3>para que recuerdes lo bien que la pasamos jijiji</h3>
+
+        <div class="galeria-hot">
+            <img src="fotos/hot1.jpeg">
+            <img src="fotos/hot2.jpeg">
+            <img src="fotos/hot3.jpeg">
+            <img src="fotos/hot4.jpeg">
+            <img src="fotos/hot5.jpeg">
+            <img src="fotos/hot6.jpeg">
+        </div>
+
+    </div>
+
+    <script>
+
+        function entrar(){
+
+            const password = document.getElementById("password").value;
+
+            if(password === "azul"){
+
+                document.getElementById("login").style.display = "none";
+
+                document.getElementById("contenido").style.display = "block";
+
+            }else{
+
+                document.getElementById("error").innerText = "Contraseña incorrecta ❤️";
+            }
+        }
+
+    </script>
+    <script>
+
+    function entrar(){
+
+        const password = document.getElementById("password").value;
+
+        if(password === "azul"){
+
+            document.getElementById("login").style.display = "none";
+
+            document.getElementById("contenido").style.display = "block";
+
+        }else{
+
+            document.getElementById("error").innerText = "Contraseña incorrecta ❤️";
+        }
+    }
+
+    function mostrarPista(){
+
+        document.getElementById("pista").innerText =
+        "💖 Nuestro color favorito jejeje";
+    }
+
+</script>
+
+</body>
+</html>
